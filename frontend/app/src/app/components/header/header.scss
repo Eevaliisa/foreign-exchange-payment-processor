@@ -1,0 +1,21 @@
+mat-toolbar {
+  background: linear-gradient(135deg, #1976d2 0%, #2196f3 100%);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  
+  h1 {
+    color: white;
+    font-weight: 700;
+    margin: 0;
+  }
+}
+
+@media (max-width: 480px) {
+  mat-toolbar {
+    min-height: 56px;
+    
+    h1 {
+      font-size: 14px;
+      line-height: 1.2;
+    }
+  }
+}

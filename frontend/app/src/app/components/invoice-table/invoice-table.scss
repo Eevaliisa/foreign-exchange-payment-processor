@@ -1,0 +1,31 @@
+.table-container {
+  overflow-x: auto;
+  margin-bottom: 16px;
+  -webkit-overflow-scrolling: touch;
+}
+
+h2 {
+  margin-bottom: 24px;
+  padding-bottom: 16px;
+  border-bottom: 2px solid var(--mat-sys-primary);
+}
+
+.recipient-cell {
+  max-width: 200px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  cursor: default;
+}
+
+@media (max-width: 768px) {
+  table {
+    min-width: 600px;
+  }
+
+  .recipient-cell {
+    max-width: 150px;
+  }
+}
+
+

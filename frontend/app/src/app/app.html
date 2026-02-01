@@ -1,0 +1,15 @@
+<div class="app-container">
+  <app-header></app-header>
+
+  <main>
+    <div class="content-wrapper">
+      <section class="form-section">
+        <app-invoice-form (invoiceCreated)="onInvoiceCreated()"></app-invoice-form>
+      </section>
+
+      <section class="history-section">
+        <app-invoice-table></app-invoice-table>
+      </section>
+    </div>
+  </main>
+</div>

@@ -1,0 +1,56 @@
+<div class="invoice-form-container">
+  <h2 class="mat-headline-6">Create Invoice</h2>
+
+  <form [formGroup]="invoiceForm" (ngSubmit)="onSubmit()">
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Recipient</mat-label>
+        <input matInput formControlName="recipient" placeholder="Enter recipient name">
+        <mat-error *ngIf="hasError('recipient', 'required')">
+          {{ getErrorMessage('recipient') }}
+        </mat-error>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Invoice Sum</mat-label>
+        <input matInput type="number" formControlName="invoiceSum" placeholder="Enter amount" step="0.01">
+        <mat-error *ngIf="hasError('invoiceSum', 'required')">
+          {{ getErrorMessage('invoiceSum') }}
+        </mat-error>
+        <mat-error *ngIf="hasError('invoiceSum', 'min')">
+          {{ getErrorMessage('invoiceSum') }}
+        </mat-error>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Currency</mat-label>
+        <mat-select formControlName="currency">
+          <mat-option *ngFor="let currency of currencies" [value]="currency">
+            {{ currency }}
+          </mat-option>
+        </mat-select>
+        <mat-error *ngIf="hasError('currency', 'required')">
+          {{ getErrorMessage('currency') }}
+        </mat-error>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>IBAN</mat-label>
+        <input matInput formControlName="iban" placeholder="Enter IBAN">
+        <mat-error *ngIf="hasError('iban', 'required')">
+          {{ getErrorMessage('iban') }}
+        </mat-error>
+      </mat-form-field>
+
+      <div *ngIf="successMessage()" class="message success-message">
+        {{ successMessage() }}
+      </div>
+
+      <div *ngIf="errorMessage()" class="message error-message">
+        {{ errorMessage() }}
+      </div>
+
+      <button mat-flat-button color="primary" type="submit" [disabled]="!invoiceForm.valid" class="submit-button">
+        Save
+      </button>
+  </form>
+</div>

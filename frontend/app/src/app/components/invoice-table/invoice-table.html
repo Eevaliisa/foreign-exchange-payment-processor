@@ -1,0 +1,48 @@
+<div class="invoice-history-container">
+  <h2 class="mat-headline-6">Invoice History</h2>
+
+  <div class="table-container">
+    <table mat-table [dataSource]="dataSource()" class="mat-elevation-z2">
+
+      <ng-container matColumnDef="createdAt">
+        <th mat-header-cell *matHeaderCellDef>Time</th>
+        <td mat-cell *matCellDef="let invoice">{{ invoice.createdAt | date:'dd.MM.yyyy HH:mm' }}</td>
+      </ng-container>
+
+      <ng-container matColumnDef="recipient">
+        <th mat-header-cell *matHeaderCellDef>Recipient</th>
+        <td mat-cell *matCellDef="let invoice" class="recipient-cell">
+          {{ invoice.recipient }}
+        </td>
+      </ng-container>
+
+      <ng-container matColumnDef="sum">
+        <th mat-header-cell *matHeaderCellDef>Sum</th>
+        <td mat-cell *matCellDef="let invoice">{{ invoice.sum | number:'1.2-2' }}</td>
+      </ng-container>
+
+      <ng-container matColumnDef="currency">
+        <th mat-header-cell *matHeaderCellDef>Currency</th>
+        <td mat-cell *matCellDef="let invoice">{{ invoice.currency }}</td>
+      </ng-container>
+
+      <ng-container matColumnDef="serviceFee">
+        <th mat-header-cell *matHeaderCellDef>Service Fee</th>
+        <td mat-cell *matCellDef="let invoice">{{ invoice.serviceFee | number:'1.2-2' }}</td>
+      </ng-container>
+
+      <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+      <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+    </table>
+  </div>
+
+  <mat-paginator
+    [length]="totalElements()"
+    [pageSize]="pageSize"
+    [pageIndex]="currentPage()"
+    [pageSizeOptions]="[20]"
+    (page)="onPageChange($event)"
+    *ngIf="totalElements() > pageSize">
+  </mat-paginator>
+</div>
+
