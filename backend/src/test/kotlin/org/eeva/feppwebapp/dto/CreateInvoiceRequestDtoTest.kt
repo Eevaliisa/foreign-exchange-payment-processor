@@ -167,7 +167,7 @@ class CreateInvoiceRequestDtoTest {
             recipient = "Mari Maasikas",
             invoiceSum = BigDecimal("1000.00"),
             currency = Currency.EUR,
-            iban = "DE89370400440532013000123456789012"
+            iban = "DE893704004405320130001234567890129"
         )
 
         val violations = validator.validate(dto)
