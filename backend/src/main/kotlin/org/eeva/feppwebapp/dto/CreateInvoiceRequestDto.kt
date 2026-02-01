@@ -14,8 +14,8 @@ data class CreateInvoiceRequestDto(
     @field:NotBlank(message = "Recipient is required")
     @field:Size(min = 2, max = 255, message = "Recipient must be between 2 and 255 characters")
     @field:Pattern(
-        regexp = "^[a-zA-Z0-9\\s.,'-]+$",
-        message = "Recipient can only contain letters, numbers, spaces, and basic punctuation (.,'-)"
+        regexp = "^[a-zA-Z0-9\\s.,'&-]+$",
+        message = "Recipient can only contain letters, numbers, spaces, and basic punctuation (.,'&-)"
     )
     val recipient: String,
 
