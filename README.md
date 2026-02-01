@@ -31,7 +31,7 @@ Wait for the database to be healthy (check with `docker ps`).
 
 ```bash
 cd backend
-mvn clean package -DskipTests
+mvn clean package
 java -jar target/foreign-exchange-payment-processor-1.0.0.jar
 ```
 
@@ -51,7 +51,7 @@ Frontend runs on: http://localhost:4200
 
 - Create invoices with automatic service fee calculation
 - EUR invoices: 0% fee
-- USD/GBP invoices: 1% fee (minimum €5)
+- USD/GBP invoices: 1% fee (minimum 5 units)
 - Paginated invoice history
 - Real-time form validation
 - Responsive Material Design UI
